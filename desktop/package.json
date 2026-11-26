@@ -1,0 +1,36 @@
+{
+  "name": "far-shore-desktop",
+  "productName": "Far Shore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A calm stone-skipping walk across the water.",
+  "author": "Far Shore",
+  "main": "main.js",
+  "scripts": {
+    "web": "node copy-web.js",
+    "start": "npm run web && electron .",
+    "dist": "npm run web && electron-builder --win nsis --x64 --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.farshore.app",
+    "productName": "Far Shore",
+    "files": ["main.js", "icon.png", "app/**/*"],
+    "directories": { "output": "dist" },
+    "win": {
+      "icon": "icon.ico",
+      "artifactName": "Far-Shore-Setup-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Far Shore",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

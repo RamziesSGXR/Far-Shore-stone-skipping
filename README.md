@@ -33,6 +33,17 @@ The first build succeeded. The APK itself has not been installed on a phone yet.
 
 Each build is signed with the same test key (`keystore/test-builds.keystore`), so a new download installs over the old one and keeps your place. That key is public in this repository, which is fine for test builds but must not be used for a store release.
 
+### Windows (including Surface)
+
+`.github/workflows/windows.yml` builds a Windows installer on every push to `main` and attaches it to the same release:
+
+- `Far-Shore-Setup-x64.exe` for most PCs and Intel Surface models.
+- `Far-Shore-Setup-arm64.exe` for ARM Surface models (Surface Pro X, and Surface Pro or Laptop with a Snapdragon chip). To check, open **Settings**, **System**, **About**: "ARM-based processor" means arm64.
+
+Run the installer. It is not code-signed, so Windows shows "Windows protected your PC" the first time: choose **More info**, then **Run anyway**. It installs for your account only, with Start menu and desktop shortcuts. Running a newer installer updates it and keeps your place. F11 switches full screen. It works with touch, pen, mouse and keyboard.
+
+The desktop app lives in `desktop/` (Electron). To run it from source: `cd desktop`, `npm install`, `npm start`.
+
 ### A real iPhone app
 
 Apple only allows iPhone apps to be installed through the App Store or TestFlight, and building one needs a Mac with Xcode and a paid Apple Developer account. With those:

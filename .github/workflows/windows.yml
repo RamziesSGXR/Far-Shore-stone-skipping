@@ -1,0 +1,52 @@
+name: Windows build
+
+# Builds a Windows installer on every push to main, for ordinary PCs (x64) and for
+# ARM Surface devices (arm64), and attaches both to the same "latest" release as the
+# Android app. The installers are not code-signed, so Windows shows a SmartScreen
+# warning the first time they run.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Number the build
+        shell: bash
+        run: npm version "1.0.${{ github.run_number }}" --no-git-tag-version
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Build the installers
+        run: npm run dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: far-shore-windows
+          path: desktop/dist/Far-Shore-Setup-*.exe
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest builds
+          body: |
+            Android: download far-shore.apk on the phone and open it to install.
+            Windows: download Far-Shore-Setup-x64.exe (most PCs) or Far-Shore-Setup-arm64.exe (Surface Pro X and ARM Surface models) and run it.
+          prerelease: true
+          files: desktop/dist/Far-Shore-Setup-*.exe

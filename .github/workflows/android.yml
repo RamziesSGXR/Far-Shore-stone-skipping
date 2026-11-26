@@ -72,7 +72,9 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Latest Android build
-          body: Download far-shore.apk on an Android phone and open it to install. You may need to allow installs from your browser or files app.
+          name: Latest builds
+          body: |
+            Android: download far-shore.apk on the phone and open it to install.
+            Windows: download Far-Shore-Setup-x64.exe (most PCs) or Far-Shore-Setup-arm64.exe (Surface Pro X and ARM Surface models) and run it.
           prerelease: true
           files: far-shore.apk
